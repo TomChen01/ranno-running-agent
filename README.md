@@ -38,7 +38,9 @@ In San Francisco, one route follows the pier while the other heads inland at 1.5
 
 These two bilingual examples work without a login or your location. The full planner is in **private preview**. Guests in the preview can plan a run, inspect a suggested change of start, save routes locally and export GPX. The conversational planner supports English and Chinese.
 
-We tested three requests at one fixed town in each of California’s 58 counties. Of 174 requests, 153 returned directly and 21 suggested a different start. In 10 of 58 morning examples, at least half the distance was within 35 m of a recorded lamp. The test includes first suggestions that require approval. It cannot predict coverage at your address, confirm a working light or certify a safe route.
+We tested 384 starts in 16 California cities, with eight residential intersections, eight streets near schools and eight near parks per city. For a 25-minute run at 6 min/km avoiding mapped stairs, 343 starts yielded a qualifying return route within 50 m of the pin. At 129 of the 384 starts, at least half the route was within 35 m of recorded lamps. Records cannot confirm whether a light is on.
+
+In a separate test of one fixed town in each of 58 counties, 10 routes reached the same lamp threshold, counting first alternatives that need approval. Neither sample predicts coverage at a particular address.
 
 ## Credits
 
