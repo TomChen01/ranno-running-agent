@@ -1,51 +1,49 @@
-# Ranno · California running routes
+# Ranno
 
-**By [Hongyi (Tom) Chen](https://github.com/TomChen01)**　/　Private preview　/　[中文介绍](STORY.zh-CN.md)
+**See the climb before you turn the corner.**
 
-[![Two runs from the same Berkeley start. The gentler route adds 14 metres of distance but saves about 27 metres of climbing.](media/berkeley.svg)](https://tomchen01.github.io/ranno-running-agent/)
+Ranno plans running routes in California. Give it a starting point, a time or distance, and one thing you’d change about your usual run. Compare the hills, check where streetlight records run out, or see how much of the route stays by the water.
 
-**[Compare three Berkeley mornings →](https://tomchen01.github.io/ranno-running-agent/)**　·　**[Replay a 5K by the bay →](https://tomchen01.github.io/ranno-running-agent/demo/)**
+[Explore Ranno](https://tomchen01.github.io/ranno-running-agent/) · [Berkeley](https://tomchen01.github.io/ranno-running-agent/) · [Pier 39](https://tomchen01.github.io/ranno-running-agent/demo/) · [中文介绍](STORY.zh-CN.md)
 
-Both examples run in your browser. Switch between English and Chinese. No account, location permission or AI key needed.
+## A hill looks flat on a map.
 
-## Why I built it
+I’m Tom. During my exchange at UC Berkeley, I liked running before the day got busy. I could set aside 25 minutes and work out how far I’d get. What I couldn’t tell at a glance was how hard the run home would feel.
 
-I like to run before breakfast. While I was an exchange student at UC Berkeley, I learned that two four-kilometre runs could feel completely different. A turn into the hills could use up the energy I meant to save for the day. Before sunrise I had another question. How much would I know about the light on an unfamiliar street before I got there?
+In Berkeley, one turn can put you at the foot of a long climb. Before sunrise, a different detail mattered just as much. If I took an unfamiliar street back, how far would I go without knowing whether there were lights?
 
-I wanted to see those trade-offs **before tying my shoes**. That idea became Ranno.
+I built Ranno to answer those questions while I still had the choice to take a different street.
 
-> I have half an hour. Leave five minutes for stops. I run at 6:00/km. Avoid stairs and bring me back to the UC Berkeley stop.
+[![Campus loop and gentler out-and-back from UC Berkeley. The gentler run adds 14 metres and saves 27 metres of climbing.](media/berkeley.svg)](https://tomchen01.github.io/ranno-running-agent/)
 
-| Run | Distance | Est. climb | Signals | Near mapped lamps | Longest gap in records |
+### The last kilometre changed my mind.
+
+Start at the UC Berkeley stop. Run at 6:00/km, avoid mapped stairs and get back in 25 minutes. Here are three plans from the same place.
+
+| Route | Distance | Est. climb | Signals passed | Near recorded lamps | Longest gap |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Loop | 4.15 km | 50.8 m | 6 | 56.5% | 1,194 m |
-| Gentle hills | 4.17 km | 23.5 m | 10 | 96.5% | 59 m |
-| Prefer mapped lamps | 4.09 km | 39.0 m | 3 | 95.6% | 59 m |
+| Campus loop | 4.15 km | 50.8 m | 6 | 56.5% | 1,194 m |
+| Gentler out-and-back | 4.17 km | 23.5 m | 10 | 96.5% | 59 m |
+| Loop near lights | 4.09 km | 39.0 m | 3 | 95.6% | 59 m |
 
-I’d take the second route on an easy morning. I’d double back and pass four more signals, but cut the climb by more than half. If I wanted a loop, I’d pick the third. In the [interactive comparison](https://tomchen01.github.io/ranno-running-agent/), drag the distance slider to follow each trace and see where the missing lamp records begin.
+The first loop ends with 1.19 km where the city inventory shows no lamp within 35 m of the path. There may be campus lights missing from the records. Even a listed lamp could be out. On a dim morning I’d take the gentler route and accept four more signals, or wait for daylight.
 
-The percentages measure distance within 35 m of a lamp in Berkeley’s municipal inventory. A gap can mean missing data. A listed lamp can be out.
+### What if the best part of a 5K is the view?
 
-## What would you give up for another mile by the water?
+[![Two runs from Pier 39. One stays by the shore, the other reaches five kilometres.](media/waterfront.svg)](https://tomchen01.github.io/ranno-running-agent/demo/)
 
-[![Pier 39 waterfront comparison. Route A stays along the shore for 4.84 km. Route B covers 5 km with 63 percent by the shore.](media/waterfront.svg)](https://tomchen01.github.io/ranno-running-agent/demo/)
+In San Francisco, turning around about 80 m sooner cuts 159 m from the round trip and gives you 1.67 km more along the bay. Both plans start about three metres west of the original point. [Follow the two runs from Pier 39 →](https://tomchen01.github.io/ranno-running-agent/demo/)
 
-**[Play the Pier 39 comparison →](https://tomchen01.github.io/ranno-running-agent/demo/)**　The shorter route gives up 159 m in total distance and gains 1.67 km by the water. Both options move the start about three metres west and avoid mapped stairs.
+## Where you can use it
 
-## What runners can do in the private preview
+These two bilingual examples work without a login or your location. The full planner is in **private preview**. Guests in the preview can plan a run, inspect a suggested change of start, save routes locally and export GPX. The conversational planner supports English and Chinese.
 
-- Describe a run in English or Chinese, or plan as a guest with the form.
-- Choose a departure window and pace, avoid mapped stairs, and compare the climb, signals, water stops and return time.
-- Review a proposed change of start before accepting it. Save a route in the browser or export GPX for a compatible watch.
+We tested three requests at one fixed town in each of California’s 58 counties. Of 174 requests, 153 returned directly and 21 suggested a different start. In 10 of 58 morning examples, at least half the distance was within 35 m of a recorded lamp. The test includes first suggestions that require approval. It cannot predict coverage at your address, confirm a working light or certify a safe route.
 
-**How far does it work?** We tested one town in each of California’s 58 counties with three requests per town. Of 174 requests, 153 returned a route directly. The remaining 21 offered a change of start. This fixed December 2026 test checks route planning. It cannot establish coverage at every address or verify access on the ground.
+## Credits
 
-Lighting, terrain and facilities can be incomplete. Ranno does not certify a route’s safety or confirm live conditions. The two interactive examples replay recorded results. The live planner remains in private preview.
+Tom proposed Ranno and independently built and maintains the California edition, rewriting nearly all the application logic. Yubo Fan contributed to the original Google AI hackathon prototype.
 
-## Credits and use
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Elevation from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Berkeley example based on the [City of Berkeley streetlight inventory](https://services1.arcgis.com/IYiCpZoSIq9lAxi8/arcgis/rest/services/Streetlight_View/FeatureServer/0). Routes are illustrative and conditions can change.
 
-Hongyi Chen proposed the original idea and independently developed the California edition, rewriting nearly all the application logic. Yubo Fan contributed to the original Google AI hackathon prototype.
-
-Route data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) supply terrain estimates. Lamp records come from the [City of Berkeley](https://services1.arcgis.com/IYiCpZoSIq9lAxi8/arcgis/rest/services/Streetlight_View/FeatureServer/0).
-
-[Showcase terms](LICENSE) · [Earlier MIT notice](MIT-NOTICE.txt)
+[Showcase terms](LICENSE) · [Original MIT notice](MIT-NOTICE.txt)
