@@ -32,7 +32,7 @@ The first loop ends with 1.19 km where the city inventory shows no lamp within 3
 
 [![Two runs from Pier 39. One stays by the shore, the other reaches five kilometres.](media/waterfront.svg)](https://tomchen01.github.io/ranno-running-agent/demo/)
 
-In San Francisco, turning around about 80 m sooner cuts 159 m from the round trip and gives you 1.67 km more along the bay. Both plans start about three metres west of the original point. [Follow the two runs from Pier 39 →](https://tomchen01.github.io/ranno-running-agent/demo/)
+In San Francisco, one route follows the pier while the other heads inland at 1.58 km. Taking the pier saves 159 m overall and adds 1.67 km by the water. Both plans start about three metres west of the original point. [Follow the two runs from Pier 39 →](https://tomchen01.github.io/ranno-running-agent/demo/)
 
 ## Where you can use it
 

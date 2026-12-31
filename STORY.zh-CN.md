@@ -34,7 +34,7 @@ Ranno 帮你在加州规划跑步路线。告诉它从哪儿出发、有多少�
 
 [![旧金山 39 号码头两条折返路线](media/waterfront.svg)](https://tomchen01.github.io/ranno-running-agent/demo/#zh)
 
-换到旧金山，我更在意能沿着海湾跑多久。把折返点往回挪约 80 米，往返就少了 159 米，却多出 1.67 公里的沿岸路段。两条方案都需要把起点向西移约 3 米。[到 39 号码头比较两条路线 →](https://tomchen01.github.io/ranno-running-agent/demo/#zh)
+换到旧金山，我更在意能沿着海湾跑多久。一条路绕上栈桥，另一条在 1.58 公里处转入街区。选前者，全程少跑约 159 米，却多跑了 1.67 公里的沿岸路段。两条方案都需要把起点向西移约 3 米。[到 39 号码头比较两条路线 →](https://tomchen01.github.io/ranno-running-agent/demo/#zh)
 
 ## 现在能用到什么程度？
 
