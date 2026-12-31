@@ -56,7 +56,7 @@ dt{color:var(--soft)}
 dd{margin:0;font-weight:650;text-align:right}
 .map{border-radius:18px;overflow:hidden;background:#c1dcd9}
 .map svg{width:100%;display:block}
-.map .run0,.map .run1{opacity:.24}
+.map .run0,.map .run1{opacity:.3}
 .map[data-active="a"] .run0,.map[data-active="b"] .run1{opacity:1}
 .mapnotes{font-size:12px;color:var(--soft);gap:12px;margin-top:9px}
 a{color:inherit;text-underline-offset:3px}
@@ -141,6 +141,14 @@ summary{font-size:15px;font-weight:550}details p{max-width:64ch}footer{font-size
 @media(max-width:870px){.picker{gap:15px}.option small{font-size:13px}}
 @media(max-width:610px){header{height:54px}.controls{gap:13px;font-size:12px}.brand{font-size:20px}.brand svg{width:23px;height:23px}#language{padding-left:12px;font-size:12px}.intro{padding:22px 0 18px}.intro p{font-size:14px}.options{gap:9px}.options label{padding:11px 9px}.option b{font-size:13px}.option strong{font-size:18px}.reason h2{font-size:18px}.reason p{font-size:14px}.facts{font-size:13px}.slider{padding:7px 10px}}
 @media(max-width:360px){.badge{display:none}.option b{padding:0}}
+.controls{gap:24px}.controls strong{font-weight:650}
+@media(max-width:640px){.controls{gap:11px}.brand{font-size:19px}#language{padding-left:10px}}
+@media(max-width:394px){.brand svg{display:none}.controls{gap:9px}}
+@media(max-width:344px){.controls strong{display:none}}
+.map .run0,.map .run1{cursor:pointer}
+.map .run0:hover,.map .run1:hover{opacity:1}
+.controls a,.controls button{position:relative}
+.controls a:before{content:"";position:absolute;inset:-12px -3px}
 </style>
 </head>
 <body>
@@ -149,7 +157,7 @@ summary{font-size:15px;font-weight:550}details p{max-width:64ch}footer{font-size
     <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#ffdb47"/><path d="M8 23.5 13.5 11H20l-3.5 7.5h5L26 11m-5.5 7.5-2.3 5" fill="none" stroke="#191b1c" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div>ranno<span>.</span></div>
   </div>
-  <div class="controls"><a href="../" data-zh="← 伯克利晨跑">← Berkeley</a><button type="button" id="language" lang="zh-CN">中文</button></div>
+  <div class="controls"><a href="../" data-zh="产品">Overview</a><a id="campus" href="../berkeley/" data-zh="伯克利">Berkeley</a><strong data-zh="39 号码头" aria-current="page">Pier 39</strong><button type="button" id="language" lang="zh-CN">中文</button></div>
 </header>
 <main>
   <div class="intro">
@@ -193,7 +201,7 @@ summary{font-size:15px;font-weight:550}details p{max-width:64ch}footer{font-size
         <input id="progress" type="range" min="0" max="1000" step="1" value="0">
         <output for="progress" aria-live="off"><span id="distance-text">0.00 km</span><span id="stage">Start</span></output>
       </div>
-      <div class="mapnotes"><span data-zh="A、B 表示折返点。拖动进度条查看路线。">A and B mark turnarounds. Drag to explore.</span><a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></div>
+      <div class="mapnotes"><span data-zh="点 A 或 B 看折返点，拖动进度条查看路线。">Tap A or B to see the turn. Drag to explore.</span><a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></div>
     </div>
   </div>
   <details>
@@ -270,6 +278,38 @@ summary{font-size:15px;font-weight:550}details p{max-width:64ch}footer{font-size
     render();
   }
   for (const input of document.querySelectorAll('[name="route"]')) input.onchange = select;
+  for (const track of tracks) {
+    const line=track.path.querySelector('path');
+    // Keep both turnarounds above shared parts of the two polylines.
+    const turn=track.path.querySelector('g');
+    svg.append(turn);
+    turn.style.cursor='pointer';
+    turn.addEventListener('click',()=>{
+      get(track.id==='a'?'shore':'distance').checked=true;
+      progress.value=500;
+      select();
+    });
+    const hit=line.cloneNode(false);
+    for(const [key,value] of Object.entries({stroke:'transparent','stroke-width':'24',fill:'none','pointer-events':'stroke'}))hit.setAttribute(key,value);
+    track.path.append(hit);
+    track.path.addEventListener('click',event=>{
+      if(track!==current){
+        get(track.id==='a'?'shore':'distance').checked=true;
+        select();
+        return;
+      }
+      stop();
+      const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(line.getScreenCTM().inverse());
+      let best=0,minimum=Infinity;
+      const length=line.getTotalLength();
+      for(let j=0;j<=360;j++){
+        const p=line.getPointAtLength(length*j/360),delta=Math.hypot(p.x-point.x,p.y-point.y);
+        if(delta<minimum){minimum=delta;best=j/360}
+      }
+      progress.value=Math.round(+progress.value>500?1000-best*500:best*500);
+      render();
+    });
+  }
   get('language').onclick = () => {
     zh = !zh;
     document.documentElement.lang = say('en','zh-CN');
@@ -278,6 +318,8 @@ summary{font-size:15px;font-weight:550}details p{max-width:64ch}footer{font-size
     get('language').textContent = say('中文','English');
     for (const [node, en] of labels) node.textContent = say(en,node.dataset.zh);
     document.querySelector('a[href^="../"]').href=zh?'../#zh':'../';
+    get('campus').href=zh?'../berkeley/#zh':'../berkeley/';
+    if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(zh?'#zh':''));
     const resume = playing;
     select();
     if (resume) get('play').onclick();

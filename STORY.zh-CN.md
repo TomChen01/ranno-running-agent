@@ -4,7 +4,7 @@
 
 Ranno 帮你在加州规划跑步路线。告诉它从哪儿出发、有多少时间、今天想怎么跑。你能比较几条路线的爬升，找到缺少路灯记录的那段街，也能看看少跑一点能换来多长的海岸线。
 
-[认识 Ranno](https://tomchen01.github.io/ranno-running-agent/#zh) · [伯克利晨跑](https://tomchen01.github.io/ranno-running-agent/#zh) · [旧金山海岸](https://tomchen01.github.io/ranno-running-agent/demo/#zh) · [English](README.md)
+[认识 Ranno](https://tomchen01.github.io/ranno-running-agent/#zh) · [伯克利晨跑](https://tomchen01.github.io/ranno-running-agent/berkeley/#zh) · [旧金山海岸](https://tomchen01.github.io/ranno-running-agent/demo/#zh) · [English](README.md)
 
 ## 地图上，坡也只是一条线。
 
@@ -16,7 +16,7 @@ Ranno 帮你在加州规划跑步路线。告诉它从哪儿出发、有多少�
 
 我想在还有得选的时候，就知道前面那段路是什么样。于是我做了 Ranno。
 
-[![从 UC Berkeley 站出发，两条路线相差约 14 米，爬升相差约 27 米。](media/berkeley.svg)](https://tomchen01.github.io/ranno-running-agent/#zh)
+[![从 UC Berkeley 站出发，两条路线相差约 14 米，爬升相差约 27 米。](media/berkeley.svg)](https://tomchen01.github.io/ranno-running-agent/berkeley/#zh)
 
 ### 让我改主意的，是最后一公里。
 

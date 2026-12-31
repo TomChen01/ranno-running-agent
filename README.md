@@ -4,7 +4,7 @@
 
 Ranno plans running routes in California. Give it a starting point, a time or distance, and one thing you’d change about your usual run. Compare the hills, check where streetlight records run out, or see how much of the route stays by the water.
 
-[Explore Ranno](https://tomchen01.github.io/ranno-running-agent/) · [Berkeley](https://tomchen01.github.io/ranno-running-agent/) · [Pier 39](https://tomchen01.github.io/ranno-running-agent/demo/) · [中文介绍](STORY.zh-CN.md)
+[Explore Ranno](https://tomchen01.github.io/ranno-running-agent/) · [Berkeley](https://tomchen01.github.io/ranno-running-agent/berkeley/) · [Pier 39](https://tomchen01.github.io/ranno-running-agent/demo/) · [中文介绍](STORY.zh-CN.md)
 
 ## A hill looks flat on a map.
 
@@ -14,7 +14,7 @@ In Berkeley, one turn can put you at the foot of a long climb. Before sunrise, a
 
 I built Ranno to answer those questions while I still had the choice to take a different street.
 
-[![Campus loop and gentler out-and-back from UC Berkeley. The gentler run adds 14 metres and saves 27 metres of climbing.](media/berkeley.svg)](https://tomchen01.github.io/ranno-running-agent/)
+[![Campus loop and gentler out-and-back from UC Berkeley. The gentler run adds 14 metres and saves 27 metres of climbing.](media/berkeley.svg)](https://tomchen01.github.io/ranno-running-agent/berkeley/)
 
 ### The last kilometre changed my mind.
 
